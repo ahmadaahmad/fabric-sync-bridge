@@ -1,0 +1,21 @@
+{
+  "name": "DimVendor",
+  "mode": "import",
+  "source": {
+    "type": "m",
+    "expression": [
+      "let",
+      "    // 1. Get the project column from both tables",
+      "    Source2 = Csv.Document(File.Contents(\"C:\\Users\\raida\\Desktop\\Financial Performance Overview\\Expenses.csv\"),[Delimiter=\",\"]),",
+      "    #\"Removed Duplicates\" = Table.Distinct(Source2),",
+      "    #\"Added Index\" = Table.AddIndexColumn(#\"Removed Duplicates\", \"Index\", 1, 1, Int64.Type),",
+      "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Added Index\", [PromoteAllScalars=true]),",
+      "    #\"Removed Columns\" = Table.RemoveColumns(#\"Promoted Headers\",{\"Date\", \"Category\", \"Project_ID\", \"Amount\", \"1\"}),",
+      "    #\"Removed Duplicates1\" = Table.Distinct(#\"Removed Columns\"),",
+      "    #\"Added Index1\" = Table.AddIndexColumn(#\"Removed Duplicates1\", \"Index\", 1, 1, Int64.Type),",
+      "    #\"Renamed Columns\" = Table.RenameColumns(#\"Added Index1\",{{\"Vendor\", \"VendorDesc\"}, {\"Index\", \"VendorKey\"}})",
+      "in",
+      "    #\"Renamed Columns\""
+    ]
+  }
+}

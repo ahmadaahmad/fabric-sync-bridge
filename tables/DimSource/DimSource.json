@@ -1,0 +1,14 @@
+{
+  "name": "DimSource",
+  "lineageTag": "3bbe519b-a1cc-4c28-b237-404d1b8b2f01",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navigation"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

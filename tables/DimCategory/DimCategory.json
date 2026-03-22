@@ -1,0 +1,14 @@
+{
+  "name": "DimCategory",
+  "lineageTag": "0c046a1d-f2e6-402c-88b1-2622f07350cc",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navigation"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

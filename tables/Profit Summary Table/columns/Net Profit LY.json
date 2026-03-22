@@ -1,0 +1,17 @@
+{
+  "type": "calculatedTableColumn",
+  "name": "Net Profit LY",
+  "dataType": "int64",
+  "isNameInferred": true,
+  "isDataTypeInferred": true,
+  "sourceColumn": "[Net Profit LY]",
+  "formatString": "0",
+  "lineageTag": "cc5708cc-651b-4567-8bed-b5c78014bfb5",
+  "summarizeBy": "sum",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

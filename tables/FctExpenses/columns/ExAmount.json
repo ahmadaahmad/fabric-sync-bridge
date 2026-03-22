@@ -1,0 +1,19 @@
+{
+  "name": "ExAmount",
+  "dataType": "int64",
+  "sourceColumn": "ExAmount",
+  "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+  "lineageTag": "e664a98e-dd96-4fe8-bd02-f428bb7abb8e",
+  "summarizeBy": "sum",
+  "changedProperties": [
+    {
+      "property": "DataType"
+    }
+  ],
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

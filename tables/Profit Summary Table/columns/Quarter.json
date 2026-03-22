@@ -1,0 +1,16 @@
+{
+  "type": "calculatedTableColumn",
+  "name": "Quarter",
+  "dataType": "string",
+  "isNameInferred": true,
+  "isDataTypeInferred": true,
+  "sourceColumn": "DimDate[Quarter]",
+  "lineageTag": "4fef9d12-f372-41d6-854a-cf11fc88d6aa",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "SourceDesc",
+  "dataType": "string",
+  "sourceColumn": "SourceDesc",
+  "lineageTag": "fa649fb4-68de-44a8-ba3d-7665180c873a",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

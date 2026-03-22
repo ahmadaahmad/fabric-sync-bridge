@@ -1,0 +1,12 @@
+{
+  "name": "Net Profit",
+  "expression": [
+    "",
+    "VAR TotalRevenue = SUM('FctProfit'[PrAmount])",
+    "VAR TotalExpenses = SUM('FctExpenses'[ExAmount])",
+    "RETURN",
+    "TotalRevenue - TotalExpenses"
+  ],
+  "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+  "lineageTag": "927ea2ec-2741-4571-a778-d4347a7a32c5"
+}

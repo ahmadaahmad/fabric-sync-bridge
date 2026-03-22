@@ -1,0 +1,15 @@
+{
+  "name": "Measures Group",
+  "lineageTag": "7e4c4ba0-11b6-46b2-9ceb-a15f86608fa7",
+  "changedProperties": [
+    {
+      "property": "Name"
+    }
+  ],
+  "annotations": [
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

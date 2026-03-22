@@ -1,0 +1,14 @@
+{
+  "name": "FctExpenses",
+  "lineageTag": "ff03f4ad-78e0-479d-923f-1b58dab5c62e",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navigation"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "DateKey",
+  "dataType": "int64",
+  "sourceColumn": "DateKey",
+  "formatString": "0",
+  "lineageTag": "f75ca008-5b8a-46ed-845d-40eb80c2642e",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

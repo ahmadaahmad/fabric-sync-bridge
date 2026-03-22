@@ -1,0 +1,7 @@
+{
+  "name": "AutoDetected_94e80027-8d2a-4c25-b369-c3e6b4b84115",
+  "fromTable": "FctProfit",
+  "fromColumn": "ProjectKey",
+  "toTable": "DimProject",
+  "toColumn": "ProjectKey"
+}

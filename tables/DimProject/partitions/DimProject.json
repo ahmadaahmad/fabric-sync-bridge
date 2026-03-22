@@ -1,0 +1,33 @@
+{
+  "name": "DimProject",
+  "mode": "import",
+  "source": {
+    "type": "m",
+    "expression": [
+      "let",
+      "    // 1. Connect directly to the RAW SOURCE (not the Fact Queries)",
+      "    RawDataProfit = Csv.Document(File.Contents(\"C:\\Users\\raida\\Desktop\\Financial Performance Overview\\Profit.csv\"),[Delimiter=\",\"]),",
+      "    RawDataExpenses = Csv.Document(File.Contents(\"C:\\Users\\raida\\Desktop\\Financial Performance Overview\\Expenses.csv\"),[Delimiter=\",\"]),",
+      "    ",
+      "    ",
+      "",
+      "    // 3. Promote Headers (if needed for raw data)",
+      "    Source1 = Table.PromoteHeaders(RawDataProfit, [PromoteAllScalars=true]),",
+      "    Source2 = Table.PromoteHeaders(RawDataExpenses, [PromoteAllScalars=true]),",
+      "",
+      "    // 4. Select the common column",
+      "    Column1 = Table.SelectColumns(Source1, {\"Project_ID\"}),",
+      "    Column2 = Table.SelectColumns(Source2, {\"Project_ID\"}),",
+      "    ",
+      "    // 5. Union and Clean",
+      "    Combined = Table.Combine({Column1, Column2}),",
+      "    UniqueProjects = Table.Distinct(Combined),",
+      "    FilteredRows = Table.SelectRows(UniqueProjects, each ([Project_ID] <> null)),",
+      "    ",
+      "    // 6. Add Index and Rename",
+      "    #\"Added Index\" = Table.AddIndexColumn(FilteredRows, \"ProjectKey\", 1, 1, Int64.Type)",
+      "in",
+      "    #\"Added Index\""
+    ]
+  }
+}

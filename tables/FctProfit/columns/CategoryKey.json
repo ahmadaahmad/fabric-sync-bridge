@@ -1,0 +1,14 @@
+{
+  "name": "CategoryKey",
+  "dataType": "int64",
+  "sourceColumn": "CategoryKey",
+  "formatString": "0",
+  "lineageTag": "ae08917e-cce0-4f60-be89-eb028d3dbdbb",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

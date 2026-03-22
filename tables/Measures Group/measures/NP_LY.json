@@ -1,0 +1,6 @@
+{
+  "name": "NP_LY",
+  "expression": "CALCULATE([Net Profit], SAMEPERIODLASTYEAR(DimDate[Date]))",
+  "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+  "lineageTag": "4c8c3752-6cfb-4d19-8055-9f19f37395c5"
+}

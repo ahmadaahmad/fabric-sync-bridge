@@ -1,0 +1,14 @@
+{
+  "name": "DimProject.ProjectKey",
+  "dataType": "int64",
+  "sourceColumn": "DimProject.ProjectKey",
+  "formatString": "0",
+  "lineageTag": "d8a71b0b-fc51-4757-b267-0ca6208f15ea",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

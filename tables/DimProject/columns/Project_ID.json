@@ -1,0 +1,13 @@
+{
+  "name": "Project_ID",
+  "dataType": "string",
+  "sourceColumn": "Project_ID",
+  "lineageTag": "a5919429-0f68-4172-9e43-6b360a9f7b84",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

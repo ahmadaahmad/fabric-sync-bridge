@@ -1,0 +1,7 @@
+{
+  "name": "e48f3bfe-c63d-8821-ed6a-5aca5a4209ff",
+  "fromTable": "FctProfit",
+  "fromColumn": "SourceKey",
+  "toTable": "DimSource",
+  "toColumn": "SourceKey"
+}

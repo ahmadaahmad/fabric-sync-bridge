@@ -1,0 +1,14 @@
+{
+  "name": "FctProfit",
+  "lineageTag": "8bb64e2c-f0e0-465f-be1d-5655160a7211",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navigation"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

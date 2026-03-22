@@ -1,0 +1,28 @@
+{
+  "name": "DimDate",
+  "mode": "import",
+  "source": {
+    "type": "m",
+    "expression": [
+      "let",
+      "    // 1. Generate the base dates (2024 - 2025)",
+      "    Source = #date(2024, 1, 1),",
+      "    ListDates = List.Dates(Source, 731, #duration(1, 0, 0, 0)),",
+      "    TableFromList = Table.FromList(ListDates, Splitter.SplitByNothing(), {\"Date\"}),",
+      "    ChangedType = Table.TransformColumnTypes(TableFromList, {{\"Date\", type date}}),",
+      "",
+      "    // 2. CREATE THE STRIPPED NUMBER COLUMN (YYYYMMDD)",
+      "    // We multiply Year by 10,000 and Month by 100 to get 20240101",
+      "    AddDateKey = Table.AddColumn(ChangedType, \"DateKey\", each ",
+      "        (Date.Year([Date]) * 10000) + (Date.Month([Date]) * 100) + Date.Day([Date]), ",
+      "        Int64.Type",
+      "    ),",
+      "",
+      "    // 3. Add other useful columns",
+      "    AddYear = Table.AddColumn(AddDateKey, \"Year\", each Date.Year([Date]), Int64.Type),",
+      "    AddQuarter = Table.AddColumn(AddYear, \"Quarter\", each \"Q\" & Text.From(Date.QuarterOfYear([Date])), type text)",
+      "in",
+      "    AddQuarter"
+    ]
+  }
+}

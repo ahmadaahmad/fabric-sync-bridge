@@ -1,0 +1,7 @@
+{
+  "name": "AutoDetected_004bcaac-2cc8-40b2-8b8d-d9215510c5b6",
+  "fromTable": "FctProfit",
+  "fromColumn": "CategoryKey",
+  "toTable": "DimCategory",
+  "toColumn": "CategoryKey"
+}

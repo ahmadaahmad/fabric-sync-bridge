@@ -1,0 +1,13 @@
+{
+  "name": "VendorDesc",
+  "dataType": "string",
+  "sourceColumn": "VendorDesc",
+  "lineageTag": "cf0056ba-8949-4738-9d18-c4e112fc02b2",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

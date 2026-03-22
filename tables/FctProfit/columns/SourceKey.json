@@ -1,0 +1,14 @@
+{
+  "name": "SourceKey",
+  "dataType": "int64",
+  "sourceColumn": "SourceKey",
+  "formatString": "0",
+  "lineageTag": "9a960c83-fe81-4c6a-a30d-6424e494617f",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

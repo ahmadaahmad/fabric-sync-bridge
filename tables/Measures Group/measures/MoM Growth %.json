@@ -1,0 +1,34 @@
+{
+  "name": "MoM Growth %",
+  "expression": [
+    "",
+    "IF(",
+    "\tISFILTERED('DimDate'[Date]),",
+    "\tERROR(\"Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column.\"),",
+    "\tVAR __PREV_MONTH =",
+    "\t\tCALCULATE(",
+    "\t\t\tSUM('FctProfit'[PrAmount]),",
+    "\t\t\tDATEADD('DimDate'[Date], -1, MONTH)",
+    "\t\t)",
+    "\tRETURN",
+    "\t\tDIVIDE(SUM('FctProfit'[PrAmount]) - __PREV_MONTH, __PREV_MONTH)",
+    ")"
+  ],
+  "formatString": "0.00%;-0.00%;0.00%",
+  "lineageTag": "0fe0b271-a11a-4e60-811f-09c522d8bab9",
+  "extendedProperties": [
+    {
+      "type": "json",
+      "name": "MeasureTemplate",
+      "value": {
+        "version": 0,
+        "daxTemplateName": "MonthOverMonth"
+      }
+    }
+  ],
+  "changedProperties": [
+    {
+      "property": "FormatString"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Net Profit NA",
+  "expression": "CALCULATE([Net Profit], REMOVEFILTERS(DimCategory[CategoryDesc]))",
+  "formatString": "0",
+  "lineageTag": "84ad7c4c-22f4-4773-96b3-ef9c66a8e0c0"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "3135d395-c0d8-42a3-a9da-fca8c86a5b19",
+  "fromTable": "FctProfit",
+  "fromColumn": "DateKey",
+  "toTable": "DimDate",
+  "toColumn": "DateKey"
+}

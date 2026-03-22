@@ -1,0 +1,14 @@
+{
+  "name": "DimVendor.VendorKey",
+  "dataType": "int64",
+  "sourceColumn": "DimVendor.VendorKey",
+  "formatString": "0",
+  "lineageTag": "da076a71-d494-45b7-8879-b2a592851005",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

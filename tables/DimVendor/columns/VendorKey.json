@@ -1,0 +1,14 @@
+{
+  "name": "VendorKey",
+  "dataType": "int64",
+  "sourceColumn": "VendorKey",
+  "formatString": "0",
+  "lineageTag": "901228a8-dcab-41d4-9264-e6c3f465638c",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "calculatedTableColumn",
+  "name": "IsYearTotal",
+  "dataType": "boolean",
+  "isNameInferred": true,
+  "isDataTypeInferred": true,
+  "sourceColumn": "[IsYearTotal]",
+  "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+  "lineageTag": "c238bd8d-fb81-4601-92ff-b8ac2f956fa8",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ProjectKey",
+  "dataType": "int64",
+  "sourceColumn": "ProjectKey",
+  "formatString": "0",
+  "lineageTag": "2df18573-6e12-4c67-b2b1-00a061cf119c",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

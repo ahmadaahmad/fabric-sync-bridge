@@ -1,0 +1,7 @@
+{
+  "name": "cb65c88c-b1c8-6c60-b8e3-f2cd4c3ebc8b",
+  "fromTable": "FctExpenses",
+  "fromColumn": "DateKey",
+  "toTable": "DimDate",
+  "toColumn": "DateKey"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "calculatedTableColumn",
+  "name": "IsQuarterTotal",
+  "dataType": "boolean",
+  "isNameInferred": true,
+  "isDataTypeInferred": true,
+  "sourceColumn": "[IsQuarterTotal]",
+  "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+  "lineageTag": "c7aad37e-d33f-428c-af92-4db6bbbc4416",
+  "summarizeBy": "none",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

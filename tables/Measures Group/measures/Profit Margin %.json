@@ -1,0 +1,17 @@
+{
+  "name": "Profit Margin %",
+  "expression": [
+    "",
+    "VAR TotalRevenue = SUM('FctProfit'[PrAmount])",
+    "VAR NetProfit = [Net Profit] // Uses the measure we just created",
+    "RETURN",
+    "DIVIDE(NetProfit, TotalRevenue, 0)"
+  ],
+  "lineageTag": "c79211d9-528b-478e-b2a0-3c411125ac24",
+  "annotations": [
+    {
+      "name": "PBI_FormatHint",
+      "value": "{\"isGeneralNumber\":true}"
+    }
+  ]
+}

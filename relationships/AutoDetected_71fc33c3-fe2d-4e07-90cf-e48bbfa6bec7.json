@@ -1,0 +1,7 @@
+{
+  "name": "AutoDetected_71fc33c3-fe2d-4e07-90cf-e48bbfa6bec7",
+  "fromTable": "FctExpenses",
+  "fromColumn": "DimVendor.VendorKey",
+  "toTable": "DimVendor",
+  "toColumn": "VendorKey"
+}

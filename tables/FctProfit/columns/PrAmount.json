@@ -1,0 +1,14 @@
+{
+  "name": "PrAmount",
+  "dataType": "int64",
+  "sourceColumn": "PrAmount",
+  "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+  "lineageTag": "79a578e2-82dd-414e-b39f-248d3cf5db96",
+  "summarizeBy": "sum",
+  "annotations": [
+    {
+      "name": "SummarizationSetBy",
+      "value": "Automatic"
+    }
+  ]
+}

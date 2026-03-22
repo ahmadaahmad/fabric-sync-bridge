@@ -1,0 +1,14 @@
+{
+  "name": "DimVendor",
+  "lineageTag": "9f4536de-1485-4e58-ab90-adabcfe6263e",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navigation"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}

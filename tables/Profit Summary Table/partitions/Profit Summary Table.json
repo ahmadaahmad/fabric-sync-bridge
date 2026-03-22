@@ -1,0 +1,15 @@
+{
+  "name": "Profit Summary Table",
+  "mode": "import",
+  "source": {
+    "type": "calculated",
+    "expression": [
+      "",
+      "SUMMARIZECOLUMNS(",
+      "    ROLLUPADDISSUBTOTAL('DimDate'[Year], \"IsYearTotal\", 'DimDate'[Quarter], \"IsQuarterTotal\"),",
+      "    \"Net Profit TY\", [Net Profit],",
+      "    \"Net Profit LY\", [NP_LY]",
+      ")"
+    ]
+  }
+}

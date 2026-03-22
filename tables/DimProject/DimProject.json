@@ -1,0 +1,14 @@
+{
+  "name": "DimProject",
+  "lineageTag": "f8080065-a5f6-4627-91a2-67cff0f59e2b",
+  "annotations": [
+    {
+      "name": "PBI_NavigationStepName",
+      "value": "Navigation"
+    },
+    {
+      "name": "PBI_ResultType",
+      "value": "Table"
+    }
+  ]
+}
