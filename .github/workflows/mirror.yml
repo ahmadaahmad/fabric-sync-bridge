@@ -6,6 +6,10 @@ on:
       - main
       - 'feature/**'
 
+# This tells GitHub to use the newer Node engine now
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -27,14 +31,16 @@ jobs:
           BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
 
           if [ "$BRANCH_NAME" == "main" ]; then
-            echo "Detected change on main. Pulling from Bitbucket to keep GitHub updated..."
+            echo "Syncing Main: Pulling 63 files from Bitbucket to GitHub..."
             git fetch bitbucket main
-            # Merge Bitbucket's main into GitHub's main
-            git merge bitbucket/main --allow-unrelated-histories -m "Sync main from Bitbucket"
-            git push origin main
+            # Force GitHub's main to match Bitbucket's 63-file version exactly
+            git reset --hard bitbucket/main
+            git push origin main --force
           else
-            echo "Detected feature branch: $BRANCH_NAME. Pushing to Bitbucket..."
-            # We fetch main first so the feature branch has the 63 files as a parent
+            echo "Syncing Feature: $BRANCH_NAME. Sending Dataflow to Bitbucket..."
+            # Pull main first so this feature branch is no longer 'unrelated'
             git fetch bitbucket main
-            git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force-with-lease
+            # Rebase or merge to ensure the 63 files are the 'parents' of this change
+            git merge bitbucket/main --allow-unrelated-histories -m "Merge baseline"
+            git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force
           fi
