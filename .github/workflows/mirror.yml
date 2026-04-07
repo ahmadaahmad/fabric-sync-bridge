@@ -1,15 +1,17 @@
 name: Sync GitHub from Bitbucket (Live)
 
 on:
-  schedule:
-    - cron: '*/15 * * * *' # Automatically checks for updates every 15 minutes
-  workflow_dispatch:      # Allows you to click "Run" manually whenever you want
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows you to click "Run" manually
 
 env:
+  # This tells GitHub to use Node 24 and stops the deprecation warning
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  sync_from_bitbucket:
+  sync_to_github:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout GitHub Bridge
@@ -18,7 +20,7 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Pull and Force Update
+      - name: Force Pull from Bitbucket
         run: |
           # 1. Setup Bitbucket as the Source
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
@@ -28,8 +30,9 @@ jobs:
           # 2. Fetch the 63 files from the Bitbucket recovery branch
           git fetch bitbucket recovery-main
 
-          # 3. Force GitHub's 'main' to match Bitbucket's 'recovery-main'
+          # 3. Force GitHub's 'main' to match Bitbucket's 'recovery-main' exactly
+          # This adopts the 63-file history so they are no longer "unrelated"
           git reset --hard bitbucket/recovery-main
 
-          # 4. Push the 63 files up to GitHub
+          # 4. Push those files into GitHub
           git push origin main --force
