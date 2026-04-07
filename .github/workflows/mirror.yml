@@ -1,0 +1,20 @@
+name: Mirror to Bitbucket
+
+on: [push]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 
+
+      - name: Push to Bitbucket
+        run: |
+          # Use your specific Bitbucket workspace and repo name below
+          git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
+          
+          # This pushes the current branch (e.g. your Jira ticket name) to Bitbucket
+          git push bitbucket HEAD:${{ github.ref }} --force
