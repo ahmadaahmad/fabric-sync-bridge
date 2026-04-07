@@ -9,29 +9,36 @@ jobs:
       - name: Checkout Fabric Code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          path: 'fabric_code' # Put Fabric files in their own folder
 
-      - name: Targeted Upsert to Bitbucket
+      - name: Checkout Bitbucket Code
+        uses: actions/checkout@v4
+        with:
+          repository: 'wspoc/sales_intelligence_repo'
+          token: ${{ secrets.BITBUCKET_TOKEN }} # Make sure this token has 'Write' access
+          path: 'bitbucket_repo'
+
+      - name: Manual Upsert
         run: |
-          # 1. Setup the Bitbucket Remote
-          git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
-          git fetch bitbucket
+          # 1. Copy everything from the Fabric folder into the Bitbucket folder
+          # This overwrites existing files and adds new ones (Upsert)
+          cp -rv fabric_code/* bitbucket_repo/
           
-          # 2. Identify the branch name
+          # 2. Enter the Bitbucket folder
+          cd bitbucket_repo
+          
+          # 3. Identify the branch name from the Fabric push
           BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
           
-          # 3. Create a temporary local branch that matches Bitbucket's main
-          # This ensures we have the 63 files as a base
-          git checkout -b temp-sync-branch bitbucket/main
-          
-          # 4. "Upsert" the Fabric files into this branch
-          # This overwrites only what is in GitHub, leaving the 63 files alone
-          git checkout ${{ github.sha }} -- .
-          
-          # 5. Commit the combined state
+          # 4. Configure Git
           git config user.name "Fabric Sync"
           git config user.email "fabric-sync@example.com"
-          git commit -m "Upsert from Fabric: ${{ github.event.head_commit.message }}" || echo "No changes to commit"
           
-          # 6. Push specifically to the Feature Branch
-          git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force
+          # 5. Create/Switch to the feature branch and commit
+          git checkout -b $BRANCH_NAME || git checkout $BRANCH_NAME
+          git add .
+          git commit -m "Upsert from Fabric: ${{ github.event.head_commit.message }}" || echo "No changes"
+          
+          # 6. Push using the API Token Auth
+          git remote set-url origin https://x-bitbucket-api-token-auth:${{ secrets.ATATT3xFfGF0BU92nXZvEEw7XkgUSs-nulJLGaWnV22BioNGJL7uhFKME8PLc_Vk2iO6HSbe9aD3T1RaXRGIM8XsmnOe_Q5R5-ZlV2CAczm7lAmaRw5GhyA8GdHSqT-QcVTI0MdC-kYa2yTN8qSpjI8IkUdRfvgpbQVs8d4EYoZnmTvE8Jo7BGE=830EA1EF }}@bitbucket.org/wspoc/sales_intelligence_repo.git
+          git push origin $BRANCH_NAME --force
