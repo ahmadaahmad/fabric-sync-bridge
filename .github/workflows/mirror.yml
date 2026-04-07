@@ -1,4 +1,4 @@
-name: Safe Mirror
+name: Upsert Mirror to Bitbucket
 
 on: [push]
 
@@ -6,18 +6,32 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
+      - name: Checkout Fabric Code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 
+          fetch-depth: 0
 
-      - name: Push to Bitbucket
+      - name: Targeted Upsert to Bitbucket
         run: |
+          # 1. Setup the Bitbucket Remote
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
+          git fetch bitbucket
           
-          # Extract the branch name
+          # 2. Identify the branch name
           BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
           
-          # We use 'force-with-lease'. It's a "polite" push. 
-          # It won't overwrite anything it doesn't recognize.
-          git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force-with-lease
+          # 3. Create a temporary local branch that matches Bitbucket's main
+          # This ensures we have the 63 files as a base
+          git checkout -b temp-sync-branch bitbucket/main
+          
+          # 4. "Upsert" the Fabric files into this branch
+          # This overwrites only what is in GitHub, leaving the 63 files alone
+          git checkout ${{ github.sha }} -- .
+          
+          # 5. Commit the combined state
+          git config user.name "Fabric Sync"
+          git config user.email "fabric-sync@example.com"
+          git commit -m "Upsert from Fabric: ${{ github.event.head_commit.message }}" || echo "No changes to commit"
+          
+          # 6. Push specifically to the Feature Branch
+          git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force
