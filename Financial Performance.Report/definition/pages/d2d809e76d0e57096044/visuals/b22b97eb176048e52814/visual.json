@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "b22b97eb176048e52814",
+  "position": {
+    "x": 191.16559852545785,
+    "y": 310.29778311378664,
+    "z": 2000,
+    "height": 326.92087863773952,
+    "width": 392.02800277322149
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profit Summary Table"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "Profit Summary Table.Year",
+              "nativeQueryRef": "Sum of Year",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profit Summary Table"
+                    }
+                  },
+                  "Property": "Quarter"
+                }
+              },
+              "queryRef": "Profit Summary Table.Quarter",
+              "nativeQueryRef": "First Quarter",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profit Summary Table"
+                    }
+                  },
+                  "Property": "IsQuarterTotal"
+                }
+              },
+              "queryRef": "Profit Summary Table.IsQuarterTotal",
+              "nativeQueryRef": "IsQuarterTotal",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profit Summary Table"
+                    }
+                  },
+                  "Property": "Net Profit LY"
+                }
+              },
+              "queryRef": "Profit Summary Table.Net Profit LY",
+              "nativeQueryRef": "Net Profit LY",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Profit Summary Table"
+                        }
+                      },
+                      "Property": "Net Profit TY"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Profit Summary Table.Net Profit TY)",
+              "nativeQueryRef": "Net Profit TY"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Profit Summary Table"
+                        }
+                      },
+                      "Property": "Net Profit LY"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Profit Summary Table.Net Profit LY)",
+              "nativeQueryRef": "Sum of Net Profit LY"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

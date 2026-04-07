@@ -1,0 +1,68 @@
+table 'Profit Summary Table'
+	lineageTag: 34d1dc70-5cfe-4130-995a-cd31d6b71faa
+
+	column Year
+		formatString: 0
+		lineageTag: 43285551-237e-437e-a89d-29f1ad932f70
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: DimDate[Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 4fef9d12-f372-41d6-854a-cf11fc88d6aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: DimDate[Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsYearTotal
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c238bd8d-fb81-4601-92ff-b8ac2f956fa8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsYearTotal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsQuarterTotal
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c7aad37e-d33f-428c-af92-4db6bbbc4416
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsQuarterTotal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Profit TY'
+		formatString: 0
+		lineageTag: cd20ee9c-f171-4d28-8db6-d4f6fbf377a6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Net Profit TY]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Profit LY'
+		formatString: 0
+		lineageTag: cc5708cc-651b-4567-8bed-b5c78014bfb5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Net Profit LY]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Profit Summary Table' = calculated
+		mode: import
+		source =
+				
+				SUMMARIZECOLUMNS(
+				    ROLLUPADDISSUBTOTAL('DimDate'[Year], "IsYearTotal", 'DimDate'[Quarter], "IsQuarterTotal"),
+				    "Net Profit TY", [Net Profit],
+				    "Net Profit LY", [NP_LY]
+				)
+
+	annotation PBI_Id = 4f31e4cbe9da46a1bd40b3cb0dc66301
+

@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["FctProfit","FctExpenses","DimDate","DimVendor","DimCategory","DimSource","DimProject","Measures Group"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FctProfit
+ref table FctExpenses
+ref table DimDate
+ref table DimVendor
+ref table DimCategory
+ref table DimSource
+ref table DimProject
+ref table 'Measures Group'
+ref table 'Profit Summary Table'
+
+ref cultureInfo en-US
+

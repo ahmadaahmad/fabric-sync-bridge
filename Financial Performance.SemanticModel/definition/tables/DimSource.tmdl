@@ -1,0 +1,41 @@
+table DimSource
+	lineageTag: 3bbe519b-a1cc-4c28-b237-404d1b8b2f01
+
+	column SourceDesc
+		dataType: string
+		lineageTag: fa649fb4-68de-44a8-ba3d-7665180c873a
+		summarizeBy: none
+		sourceColumn: SourceDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceKey
+		dataType: int64
+		formatString: 0
+		lineageTag: dd0bc054-0bd3-46d4-9920-78036ec82cef
+		summarizeBy: none
+		sourceColumn: SourceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSource = m
+		mode: import
+		source =
+				let
+				    // 1. Get the project column from both tables
+				    Source2 = Csv.Document(File.Contents("C:\Users\raida\Desktop\Financial Performance Overview\Profit.csv"),[Delimiter=","]),
+				    #"Removed Duplicates" = Table.Distinct(Source2),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Added Index", [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"Category", "Project_ID", "Amount", "1", "Date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Source", "SourceDesc"}}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Renamed Columns"),
+				    #"Added Index1" = Table.AddIndexColumn(#"Removed Duplicates1", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Added Index1",{{"Index", "SourceKey"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

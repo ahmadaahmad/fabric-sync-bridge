@@ -1,0 +1,71 @@
+table 'Measures Group'
+	lineageTag: 7e4c4ba0-11b6-46b2-9ceb-a15f86608fa7
+
+	measure 'Net Profit' =
+			
+			VAR TotalRevenue = SUM('FctProfit'[PrAmount])
+			VAR TotalExpenses = SUM('FctExpenses'[ExAmount])
+			RETURN
+			TotalRevenue - TotalExpenses
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 927ea2ec-2741-4571-a778-d4347a7a32c5
+
+	measure 'Profit Margin %' =
+			
+			VAR TotalRevenue = SUM('FctProfit'[PrAmount])
+			VAR NetProfit = [Net Profit] // Uses the measure we just created
+			RETURN
+			DIVIDE(NetProfit, TotalRevenue, 0)
+		lineageTag: c79211d9-528b-478e-b2a0-3c411125ac24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Growth %' =
+			
+			IF(
+				ISFILTERED('DimDate'[Date]),
+				ERROR("Time intelligence quick measures can only be grouped or filtered by the Power BI-provided date hierarchy or primary date column."),
+				VAR __PREV_MONTH =
+					CALCULATE(
+						SUM('FctProfit'[PrAmount]),
+						DATEADD('DimDate'[Date], -1, MONTH)
+					)
+				RETURN
+					DIVIDE(SUM('FctProfit'[PrAmount]) - __PREV_MONTH, __PREV_MONTH)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0fe0b271-a11a-4e60-811f-09c522d8bab9
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "MonthOverMonth"
+				}
+
+		changedProperty = FormatString
+
+	measure NP_LY = CALCULATE([Net Profit], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4c8c3752-6cfb-4d19-8055-9f19f37395c5
+
+	measure 'Profit Summary Table'
+		lineageTag: 8935b91b-5af7-4c48-874f-93dc0d7ab6c4
+
+	measure 'Net Profit NA' = CALCULATE([Net Profit], REMOVEFILTERS(DimCategory[CategoryDesc]))
+		formatString: 0
+		lineageTag: 84ad7c4c-22f4-4773-96b3-ef9c66a8e0c0
+
+	partition 'Measures Group' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+relationship AutoDetected_004bcaac-2cc8-40b2-8b8d-d9215510c5b6
+	fromColumn: FctProfit.CategoryKey
+	toColumn: DimCategory.CategoryKey
+
+relationship AutoDetected_71876d04-f332-4104-91c6-3b0039a29e6e
+	fromColumn: FctExpenses.CategoryKey
+	toColumn: DimCategory.CategoryKey
+
+relationship AutoDetected_94e80027-8d2a-4c25-b369-c3e6b4b84115
+	fromColumn: FctProfit.ProjectKey
+	toColumn: DimProject.ProjectKey
+
+relationship AutoDetected_782d9498-811e-4c69-bad0-2d6ef67f8cea
+	fromColumn: FctExpenses.'DimProject.ProjectKey'
+	toColumn: DimProject.ProjectKey
+
+relationship AutoDetected_71fc33c3-fe2d-4e07-90cf-e48bbfa6bec7
+	fromColumn: FctExpenses.'DimVendor.VendorKey'
+	toColumn: DimVendor.VendorKey
+
+relationship 3135d395-c0d8-42a3-a9da-fca8c86a5b19
+	fromColumn: FctProfit.DateKey
+	toColumn: DimDate.DateKey
+
+relationship cb65c88c-b1c8-6c60-b8e3-f2cd4c3ebc8b
+	fromColumn: FctExpenses.DateKey
+	toColumn: DimDate.DateKey
+
+relationship e48f3bfe-c63d-8821-ed6a-5aca5a4209ff
+	fromColumn: FctProfit.SourceKey
+	toColumn: DimSource.SourceKey
+

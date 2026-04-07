@@ -1,0 +1,53 @@
+table DimProject
+	lineageTag: f8080065-a5f6-4627-91a2-67cff0f59e2b
+
+	column Project_ID
+		dataType: string
+		lineageTag: a5919429-0f68-4172-9e43-6b360a9f7b84
+		summarizeBy: none
+		sourceColumn: Project_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProjectKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4df2de73-b2da-41a6-9cf6-69c6132ce2e6
+		summarizeBy: none
+		sourceColumn: ProjectKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProject = m
+		mode: import
+		source = ```
+				let
+				    // 1. Connect directly to the RAW SOURCE (not the Fact Queries)
+				    RawDataProfit = Csv.Document(File.Contents("C:\Users\raida\Desktop\Financial Performance Overview\Profit.csv"),[Delimiter=","]),
+				    RawDataExpenses = Csv.Document(File.Contents("C:\Users\raida\Desktop\Financial Performance Overview\Expenses.csv"),[Delimiter=","]),
+				    
+				    
+				
+				    // 3. Promote Headers (if needed for raw data)
+				    Source1 = Table.PromoteHeaders(RawDataProfit, [PromoteAllScalars=true]),
+				    Source2 = Table.PromoteHeaders(RawDataExpenses, [PromoteAllScalars=true]),
+				
+				    // 4. Select the common column
+				    Column1 = Table.SelectColumns(Source1, {"Project_ID"}),
+				    Column2 = Table.SelectColumns(Source2, {"Project_ID"}),
+				    
+				    // 5. Union and Clean
+				    Combined = Table.Combine({Column1, Column2}),
+				    UniqueProjects = Table.Distinct(Combined),
+				    FilteredRows = Table.SelectRows(UniqueProjects, each ([Project_ID] <> null)),
+				    
+				    // 6. Add Index and Rename
+				    #"Added Index" = Table.AddIndexColumn(FilteredRows, "ProjectKey", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

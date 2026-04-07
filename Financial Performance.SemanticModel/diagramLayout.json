@@ -1,0 +1,188 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 218.96115816556491,
+        "y": 321.61627130194023
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 195.6705698052055
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "f0d948fd-7cf0-4b4f-acd4-989d1da28d78",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1429.3194927245465,
+            "y": 325.9304219071737
+          },
+          "nodeIndex": "DimProject",
+          "nodeLineageTag": "f8080065-a5f6-4627-91a2-67cff0f59e2b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 923.2867397196444,
+            "y": 710.338419698841
+          },
+          "nodeIndex": "DimSource",
+          "nodeLineageTag": "3bbe519b-a1cc-4c28-b237-404d1b8b2f01",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1050.898024986102,
+            "y": 64.655172413793125
+          },
+          "nodeIndex": "FctExpenses",
+          "nodeLineageTag": "ff03f4ad-78e0-479d-923f-1b58dab5c62e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 850.65680055915425,
+            "y": 342.43841171678497
+          },
+          "nodeIndex": "FctProfit",
+          "nodeLineageTag": "8bb64e2c-f0e0-465f-be1d-5655160a7211",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1456.346300848171,
+            "y": 686.92149179915441
+          },
+          "nodeIndex": "DimVendor",
+          "nodeLineageTag": "9f4536de-1485-4e58-ab90-adabcfe6263e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 398.74641107498496,
+            "y": 652.15660151702275
+          },
+          "nodeIndex": "DimCategory",
+          "nodeLineageTag": "0c046a1d-f2e6-402c-88b1-2622f07350cc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1690.346300848171,
+            "y": 356.393347780455
+          },
+          "nodeIndex": "Measures Group",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Profit Summary Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 91,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": -3.9937858581542969,
+            "y": 154.01553344726563
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "f0d948fd-7cf0-4b4f-acd4-989d1da28d78",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 446.0062141418457,
+            "y": 263.01553344726563
+          },
+          "nodeIndex": "FctExpenses",
+          "nodeLineageTag": "ff03f4ad-78e0-479d-923f-1b58dab5c62e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 430.0062141418457,
+            "y": 0
+          },
+          "nodeIndex": "FctProfit",
+          "nodeLineageTag": "8bb64e2c-f0e0-465f-be1d-5655160a7211",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout 1",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Layout 1",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,40 @@
+table DimVendor
+	lineageTag: 9f4536de-1485-4e58-ab90-adabcfe6263e
+
+	column VendorDesc
+		dataType: string
+		lineageTag: cf0056ba-8949-4738-9d18-c4e112fc02b2
+		summarizeBy: none
+		sourceColumn: VendorDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 901228a8-dcab-41d4-9264-e6c3f465638c
+		summarizeBy: none
+		sourceColumn: VendorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimVendor = m
+		mode: import
+		source =
+				let
+				    // 1. Get the project column from both tables
+				    Source2 = Csv.Document(File.Contents("C:\Users\raida\Desktop\Financial Performance Overview\Expenses.csv"),[Delimiter=","]),
+				    #"Removed Duplicates" = Table.Distinct(Source2),
+				    #"Added Index" = Table.AddIndexColumn(#"Removed Duplicates", "Index", 1, 1, Int64.Type),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Added Index", [PromoteAllScalars=true]),
+				    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"Date", "Category", "Project_ID", "Amount", "1"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Columns"),
+				    #"Added Index1" = Table.AddIndexColumn(#"Removed Duplicates1", "Index", 1, 1, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Index1",{{"Vendor", "VendorDesc"}, {"Index", "VendorKey"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

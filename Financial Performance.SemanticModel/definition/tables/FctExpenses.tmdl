@@ -1,0 +1,78 @@
+table FctExpenses
+	lineageTag: ff03f4ad-78e0-479d-923f-1b58dab5c62e
+
+	column ExAmount
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e664a98e-dd96-4fe8-bd02-f428bb7abb8e
+		summarizeBy: sum
+		sourceColumn: ExAmount
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 732ca31b-79fe-466b-9f70-14905538612f
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DimVendor.VendorKey'
+		dataType: int64
+		formatString: 0
+		lineageTag: da076a71-d494-45b7-8879-b2a592851005
+		summarizeBy: none
+		sourceColumn: DimVendor.VendorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 14fbfe5f-1ead-483f-a6c5-19ca10d7a324
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DimProject.ProjectKey'
+		dataType: int64
+		formatString: 0
+		lineageTag: d8a71b0b-fc51-4757-b267-0ca6208f15ea
+		summarizeBy: none
+		sourceColumn: DimProject.ProjectKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FctExpenses = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\raida\Desktop\Financial Performance Overview\Expenses.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Date"}, DimDate, {"Date"}, "DimDate", JoinKind.Inner),
+				    #"Expanded DimDate" = Table.ExpandTableColumn(#"Merged Queries", "DimDate", {"DateKey"}, {"DimDate.DateKey"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded DimDate",{"Date"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Removed Columns", {"Vendor"}, DimVendor, {"VendorDesc"}, "DimVendor", JoinKind.Inner),
+				    #"Expanded DimVendor" = Table.ExpandTableColumn(#"Merged Queries1", "DimVendor", {"VendorKey"}, {"DimVendor.VendorKey"}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Expanded DimVendor",{"Vendor"}),
+				    #"Merged Queries2" = Table.NestedJoin(#"Removed Columns1", {"Category"}, DimCategory, {"CategoryDesc"}, "DimCategory", JoinKind.Inner),
+				    #"Expanded DimCategory" = Table.ExpandTableColumn(#"Merged Queries2", "DimCategory", {"CategoryKey"}, {"DimCategory.CategoryKey"}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Expanded DimCategory",{"Category"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns2",{{"DimCategory.CategoryKey", "CategoryKey"}}),
+				    #"Merged Queries3" = Table.NestedJoin(#"Renamed Columns", {"Project_ID"}, DimProject, {"Project_ID"}, "DimProject", JoinKind.Inner),
+				    #"Expanded DimProject" = Table.ExpandTableColumn(#"Merged Queries3", "DimProject", {"ProjectKey"}, {"DimProject.ProjectKey"}),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Expanded DimProject",{"Project_ID"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns3",{{"Amount", "ExAmount"}, {"DimDate.DateKey", "DateKey"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
