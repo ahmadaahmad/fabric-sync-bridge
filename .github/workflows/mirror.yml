@@ -1,46 +1,37 @@
-name: Bidirectional Fabric Sync
+name: Force Sync Main from Bitbucket
 
 on:
+  workflow_dispatch: # Allows you to run this manually with one click
   push:
     branches:
       - main
-      - 'feature/**'
 
-# This tells GitHub to use the newer Node engine now
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  sync:
+  sync_main:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
+      - name: Checkout GitHub Bridge
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Sync Logic
+      - name: Force Pull from Bitbucket
         run: |
-          # 1. Setup Bitbucket Remote
+          # 1. Setup Bitbucket as a source
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
           git config user.name "Fabric Sync Bot"
           git config user.email "fabric-sync@example.com"
 
-          # 2. Identify the current branch
-          BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
+          # 2. Fetch the 63 files from Bitbucket
+          git fetch bitbucket main
 
-          if [ "$BRANCH_NAME" == "main" ]; then
-            echo "Syncing Main: Pulling 63 files from Bitbucket to GitHub..."
-            git fetch bitbucket main
-            # Force GitHub's main to match Bitbucket's 63-file version exactly
-            git reset --hard bitbucket/main
-            git push origin main --force
-          else
-            echo "Syncing Feature: $BRANCH_NAME. Sending Dataflow to Bitbucket..."
-            # Pull main first so this feature branch is no longer 'unrelated'
-            git fetch bitbucket main
-            # Rebase or merge to ensure the 63 files are the 'parents' of this change
-            git merge bitbucket/main --allow-unrelated-histories -m "Merge baseline"
-            git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force
-          fi
+          # 3. Force GitHub's 'main' to match Bitbucket's 'main' exactly
+          # This deletes the "Empty" history and adopts the "63 files" history
+          git reset --hard bitbucket/main
+
+          # 4. Push the 63 files back up to GitHub
+          git push origin main --force
