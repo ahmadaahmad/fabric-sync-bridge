@@ -1,32 +1,23 @@
-name: Sync GitHub from Bitbucket (Live)
-
+name: Sync from Bitbucket
 on:
-  workflow_dispatch: 
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  schedule:
+    - cron: '*/15 * * * *' # Runs every 15 minutes
+  workflow_dispatch: # Allows manual trigger
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout GitHub
+      - name: Checkout GitHub Repo
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GH_PAT }}
 
-      - name: Force Pull from Bitbucket
+      - name: Sync Bitbucket to GitHub
         run: |
-          # 1. Clean up any old remote 'bitbucket' to avoid Error 128
-          git remote remove bitbucket || true
-          
-          # 2. Re-add the remote using your secret token
-          git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
-          
-          # 3. Fetch and Force Reset
-          git fetch bitbucket recovery-main
-          git reset --hard bitbucket/recovery-main
-          
-          # 4. Push the 63 files to GitHub main
-          git push origin main --force
+          git remote add bitbucket https://${{ secrets.BITBUCKET_USER }}:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/owner/repo.git
+          git fetch bitbucket
+          git checkout main
+          git merge bitbucket/recovery-main --ff-only
+          git push origin main
