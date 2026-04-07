@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Dataflow_test",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "Tabletest": {
+      "queryId": "c4eacef1-8d39-432c-b5fa-202e65eb72a9",
+      "queryName": "Tabletest",
+      "loadEnabled": false
+    },
+    "Tabletest_DataDestination": {
+      "queryId": "34a8a4bf-35c1-4191-beea-1167419fabab",
+      "queryName": "Tabletest_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"c1252979-4a15-494f-8634-45bc7d2c5e14\",\"DatasourceId\":\"85a3a6ed-2028-4c2c-b238-890461a8cb6d\"}"
+    }
+  ]
+}
