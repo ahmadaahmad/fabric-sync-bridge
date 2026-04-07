@@ -1,12 +1,13 @@
 name: Force Sync Main from Bitbucket
 
 on:
-  workflow_dispatch: # Allows you to run this manually with one click
+  workflow_dispatch: # This adds a "Run workflow" button in the UI
   push:
     branches:
       - main
 
 env:
+  # This tells GitHub to use Node 24 and stops the deprecation warning
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
@@ -21,17 +22,17 @@ jobs:
 
       - name: Force Pull from Bitbucket
         run: |
-          # 1. Setup Bitbucket as a source
+          # 1. Setup Bitbucket as a remote source
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
           git config user.name "Fabric Sync Bot"
           git config user.email "fabric-sync@example.com"
 
-          # 2. Fetch the 63 files from Bitbucket
+          # 2. Fetch the 63 files and their history from Bitbucket
           git fetch bitbucket main
 
-          # 3. Force GitHub's 'main' to match Bitbucket's 'main' exactly
-          # This deletes the "Empty" history and adopts the "63 files" history
+          # 3. Wipe the "Empty" GitHub history and replace it with Bitbucket's
+          # This makes them "Related" once and for all
           git reset --hard bitbucket/main
 
-          # 4. Push the 63 files back up to GitHub
+          # 4. Push the 63 files to your GitHub Bridge
           git push origin main --force
