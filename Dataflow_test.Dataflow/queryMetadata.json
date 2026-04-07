@@ -7,9 +7,9 @@
   "queryGroups": [],
   "documentLocale": "en-GB",
   "queriesMetadata": {
-    "Tabletes t": {
+    "Tabletest": {
       "queryId": "c4eacef1-8d39-432c-b5fa-202e65eb72a9",
-      "queryName": "Tabletes t",
+      "queryName": "Tabletest",
       "loadEnabled": false
     },
     "Tabletest_DataDestination": {
