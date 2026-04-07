@@ -1,0 +1,36 @@
+name: Sync From Bitbucket
+
+on:
+  schedule:
+    # This runs every 5 minutes
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # This adds the "Run workflow" button in GitHub Actions
+
+jobs:
+  sync-back:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub Main
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Pull from Bitbucket and Push to GitHub
+        run: |
+          # 1. Setup identity
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+
+          # 2. Add Bitbucket remote
+          git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
+          
+          # 3. Fetch Bitbucket's latest changes
+          git fetch bitbucket recovery-main
+
+          # 4. Merge Bitbucket's recovery-main into the current GitHub branch
+          # We use --strategy-option theirs to favor Bitbucket in case of minor conflicts
+          git merge bitbucket/recovery-main --strategy-option theirs --allow-unrelated-histories -m "Syncing latest from Bitbucket recovery-main"
+
+          # 5. Push the updated code back to GitHub main
+          git push origin HEAD:main
