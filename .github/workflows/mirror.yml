@@ -1,28 +1,35 @@
-name: Live Main Sync
+name: Sync GitHub from Bitbucket (Live)
 
 on:
-  push:
-    branches:
-      - main
-  workflow_dispatch: # Allows you to trigger it manually
+  schedule:
+    - cron: '*/15 * * * *' # Automatically checks for updates every 15 minutes
+  workflow_dispatch:      # Allows you to click "Run" manually whenever you want
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-  sync_main:
+  sync_from_bitbucket:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout GitHub
+      - name: Checkout GitHub Bridge
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Force Sync to Bitbucket
+      - name: Pull and Force Update
         run: |
-          # 1. Setup the connection
+          # 1. Setup Bitbucket as the Source
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
-          
-          # 2. Identify the 'main' branch (ensuring we use the correct name)
-          # This pulls the 63 files and pushes them to Bitbucket's main
-          git push bitbucket main:main --force
+          git config user.name "Fabric Sync Bot"
+          git config user.email "fabric-sync@example.com"
+
+          # 2. Fetch the 63 files from the Bitbucket recovery branch
+          git fetch bitbucket recovery-main
+
+          # 3. Force GitHub's 'main' to match Bitbucket's 'recovery-main'
+          git reset --hard bitbucket/recovery-main
+
+          # 4. Push the 63 files up to GitHub
+          git push origin main --force
