@@ -1,34 +1,40 @@
-name: Upsert Mirror to Bitbucket
+name: Bidirectional Fabric Sync
 
-on: [push]
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Fabric Code
+      - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Targeted Upsert to Bitbucket
+      - name: Sync Logic
         run: |
-          # 1. Setup the Bitbucket Remote
-          # Note: We use the VARIABLE NAME here, not the actual token.
+          # 1. Setup Bitbucket Remote
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
-          git fetch bitbucket
-          
-          # 2. Identify the branch name
-          BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
-          
-          # 3. Create a temporary local branch that matches Bitbucket's main
-          git checkout -b temp-sync-branch bitbucket/main
-          
-          # 4. "Upsert" the Fabric files into this branch
-          git checkout ${{ github.sha }} -- .
-          
-          # 5. Commit the combined state
-          git config user.name "Fabric Sync"
+          git config user.name "Fabric Sync Bot"
           git config user.email "fabric-sync@example.com"
-          git commit -m "Upsert from Fabric: ${{ github.event.head_commit.message }}" || echo "No changes to commit"
-          
-          # 6. Push specifically to the Feature Branch
-          git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force
+
+          # 2. Identify the current branch
+          BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
+
+          if [ "$BRANCH_NAME" == "main" ]; then
+            echo "Detected change on main. Pulling from Bitbucket to keep GitHub updated..."
+            git fetch bitbucket main
+            # Merge Bitbucket's main into GitHub's main
+            git merge bitbucket/main --allow-unrelated-histories -m "Sync main from Bitbucket"
+            git push origin main
+          else
+            echo "Detected feature branch: $BRANCH_NAME. Pushing to Bitbucket..."
+            # We fetch main first so the feature branch has the 63 files as a parent
+            git fetch bitbucket main
+            git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force-with-lease
+          fi
