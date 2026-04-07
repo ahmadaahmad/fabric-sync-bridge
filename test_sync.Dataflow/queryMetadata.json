@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "test_sync",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "Tablew": {
+      "queryId": "d5f3059d-934c-4710-97bf-c169a29bb29e",
+      "queryName": "Tablew",
+      "loadEnabled": false
+    },
+    "Tablew_DataDestination": {
+      "queryId": "a1645e0d-5ee2-48de-bd68-e563ea9f8016",
+      "queryName": "Tablew_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"c1252979-4a15-494f-8634-45bc7d2c5e14\",\"DatasourceId\":\"85a3a6ed-2028-4c2c-b238-890461a8cb6d\"}"
+    }
+  ]
+}
