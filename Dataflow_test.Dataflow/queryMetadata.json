@@ -7,9 +7,9 @@
   "queryGroups": [],
   "documentLocale": "en-GB",
   "queriesMetadata": {
-    "Tabletuest": {
+    "Tabletbuest": {
       "queryId": "c4eacef1-8d39-432c-b5fa-202e65eb72a9",
-      "queryName": "Tabletuest",
+      "queryName": "Tabletbuest",
       "loadEnabled": false
     },
     "Tabletest_DataDestination": {
