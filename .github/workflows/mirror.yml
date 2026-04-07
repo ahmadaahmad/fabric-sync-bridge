@@ -1,4 +1,4 @@
-name: Mirror to Bitbucket
+name: Safe Mirror
 
 on: [push]
 
@@ -13,8 +13,11 @@ jobs:
 
       - name: Push to Bitbucket
         run: |
-          # Use your specific Bitbucket workspace and repo name below
           git remote add bitbucket https://x-bitbucket-api-token-auth:${{ secrets.BITBUCKET_TOKEN }}@bitbucket.org/wspoc/sales_intelligence_repo.git
           
-          # This pushes the current branch (e.g. your Jira ticket name) to Bitbucket
-          git push bitbucket HEAD:${{ github.ref }} --force
+          # Extract the branch name
+          BRANCH_NAME=$(echo ${{ github.ref }} | sed 's|refs/heads/||')
+          
+          # We use 'force-with-lease'. It's a "polite" push. 
+          # It won't overwrite anything it doesn't recognize.
+          git push bitbucket HEAD:refs/heads/$BRANCH_NAME --force-with-lease
