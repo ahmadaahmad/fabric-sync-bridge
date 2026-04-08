@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
     "type": "Dataflow",
-    "displayName": "testdf"
+    "displayName": "dfingh"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "ba18dfb1-6d38-ba00-408e-75b9b98ebb9f"
+    "logicalId": "cfaf4532-ae9e-a2dc-499a-2d66fced9322"
   }
 }
