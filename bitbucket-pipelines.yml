@@ -1,0 +1,10 @@
+pipelines:
+  branches:
+    recovery-main: # This triggers only when recovery-main is updated
+      - step:
+          name: Sync Bitbucket recovery-main to GitHub feature1
+          script:
+            - git remote add github https://x-access-token:${GITHUB_PAT}@github.com/${GITHUB_REPO_NAME}.git
+            - git fetch github feature1
+            # Force push ensures GitHub feature1 matches Bitbucket recovery-main exactly
+            - git push github recovery-main:feature1 --force
